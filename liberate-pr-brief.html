@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liberate — PR Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy-900: #060f1e;
+      --navy-800: #0b1628;
+      --navy-700: #0e1f3a;
+      --navy-600: #152a4e;
+      --navy-500: #1e3a65;
+      --blue-accent: #45b8ff;
+      --blue-mid: #2a8de0;
+      --blue-btn: #1a6ee8;
+      --white: #ffffff;
+      --gray-100: #e8eef5;
+      --gray-300: #b8c5d6;
+      --gray-500: #6b8099;
+      --divider: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.08);
+      --radius: 10px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--navy-800);
+      color: var(--white);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6,15,30,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--divider);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 28px; height: 28px;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.3px;
+    }
+
+    .topbar-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      background: rgba(69,184,255,0.1);
+      border: 1px solid rgba(69,184,255,0.25);
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #0b1628 0%, #0e2040 50%, #0b1628 100%);
+      border-bottom: 1px solid var(--divider);
+      padding: 72px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 70% 50%, rgba(69,184,255,0.06) 0%, transparent 60%),
+                        radial-gradient(circle at 20% 80%, rgba(26,110,232,0.08) 0%, transparent 50%);
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 860px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+    }
+    .hero-dot { color: var(--gray-500); }
+    .hero-version {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gray-500);
+      letter-spacing: 0.06em;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--blue-accent); }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--gray-300);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 0;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      padding: 40px 32px 40px 0;
+    }
+    .sidebar-inner {
+      position: sticky;
+      top: 80px;
+    }
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+    }
+    .toc {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc a {
+      display: block;
+      font-size: 13px;
+      color: var(--gray-500);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+      line-height: 1.4;
+    }
+    .toc a:hover {
+      color: var(--white);
+      background: var(--card-bg);
+      border-left-color: var(--blue-accent);
+    }
+    .toc-sub a {
+      padding-left: 20px;
+      font-size: 12px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      padding: 48px 0 40px 40px;
+      border-left: 1px solid var(--divider);
+      min-width: 0;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 56px;
+      scroll-margin-top: 80px;
+    }
+    .section-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 8px;
+    }
+    .section > h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.4px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .subsection {
+      margin-bottom: 36px;
+      scroll-margin-top: 80px;
+    }
+    .subsection h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: 14px;
+    }
+    p {
+      color: var(--gray-300);
+      margin-bottom: 14px;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--blue-accent);
+      flex-shrink: 0;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--gray-300);
+    }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: rgba(69,184,255,0.06);
+      border: 1px solid rgba(69,184,255,0.18);
+      border-left: 3px solid var(--blue-accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+    .highlight p {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--white);
+      margin: 0;
+    }
+
+    /* ── STAT PILLS ── */
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px 18px;
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue-accent);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* ── TWO-COL GRID ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ── PILL LIST ── */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-300);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 5px 12px;
+    }
+
+    /* ── PERSON CARD ── */
+    .person-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+    .person-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .person-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .person-bio {
+      font-size: 14px;
+      color: var(--gray-300);
+      margin: 0;
+    }
+
+    /* ── TRAIT CARDS ── */
+    .trait {
+      border-left: 3px solid var(--blue-mid);
+      padding-left: 16px;
+      margin-bottom: 20px;
+    }
+    .trait-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .trait p { font-size: 14px; }
+
+    /* ── VOICE PILLAR ── */
+    .pillar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 14px;
+    }
+    .pillar-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pillar-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-accent);
+      letter-spacing: 0.1em;
+    }
+    .pillar-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .pillar-desc { font-size: 14px; color: var(--gray-300); margin-bottom: 10px; }
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ba-block {
+      background: rgba(255,255,255,0.03);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .ba-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .ba-label.before { color: var(--gray-500); }
+    .ba-label.after { color: var(--blue-accent); }
+    .ba-text { font-size: 13px; color: var(--gray-300); font-style: italic; line-height: 1.5; }
+
+    /* ── NOT LIST ── */
+    .not-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .not-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--gray-300);
+      padding: 10px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+    }
+    .not-list li::before {
+      content: '✕';
+      color: #ff6b6b;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── COMPETITOR LIST ── */
+    .competitor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .competitor-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-300);
+    }
+
+    /* ── GLOSSARY ── */
+    .glossary-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--divider);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .glossary-item:last-child { border-bottom: none; }
+    .glossary-term {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-accent);
+    }
+    .glossary-def {
+      font-size: 13px;
+      color: var(--gray-300);
+    }
+
+    /* ── SCOPE BOX ── */
+    .scope-box {
+      background: rgba(69,184,255,0.06);
+      border: 1px solid rgba(69,184,255,0.18);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .scope-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 8px;
+    }
+    .scope-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--divider);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--navy-900);
+    }
+    .footer-left {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .footer-right {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .footer-link {
+      color: var(--blue-accent);
+      text-decoration: none;
+    }
+    .footer-link:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 0 24px 60px; }
+      .sidebar { display: none; }
+      .content { border-left: none; padding: 32px 0 0; }
+      .hero { padding: 48px 24px 40px; }
+      .topbar { padding: 0 24px; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .before-after { grid-template-columns: 1fr; }
+      .stats { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<header class="topbar">
+  <a href="https://www.liberateinc.com" target="_blank" class="logo">
+    <svg class="logo-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 22L14 6L22 22" stroke="#45b8ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 17H19" stroke="#45b8ff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-text">liberate</span>
+  </a>
+  <span class="topbar-badge">PR Brief · Draft 1.0</span>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span class="hero-tag">Confidential</span>
+      <span class="hero-dot">·</span>
+      <span class="hero-version">Version Draft 1.0</span>
+    </div>
+    <h1><span>PR Brief</span></h1>
+    <p class="hero-sub">A complete briefing document for agency partners — company overview, brand positioning, key messaging, spokespeople, and engagement parameters.</p>
+  </div>
+</section>
+
+<!-- ── MAIN LAYOUT ── -->
+<div class="layout">
+
+  <!-- ── SIDEBAR TOC ── -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <p class="sidebar-label">Contents</p>
+      <ul class="toc">
+        <li><a href="#company-overview">1. Company Overview</a></li>
+        <li class="toc-sub"><a href="#company-description">1.1 Description</a></li>
+        <li class="toc-sub"><a href="#origin-story">1.2 Origin Story</a></li>
+        <li><a href="#project-overview">2. Project Overview</a></li>
+        <li class="toc-sub"><a href="#objectives">2.1 Objectives</a></li>
+        <li class="toc-sub"><a href="#agency-fit">2.2 Agency Fit</a></li>
+        <li><a href="#business-context">3. Business Context</a></li>
+        <li class="toc-sub"><a href="#products">3.1 Products &amp; Services</a></li>
+        <li class="toc-sub"><a href="#differentiators">3.2 Differentiators</a></li>
+        <li class="toc-sub"><a href="#spokespeople">3.3 Spokespeople</a></li>
+        <li><a href="#brand-positioning">4. Brand Positioning</a></li>
+        <li class="toc-sub"><a href="#archetype">4.2 Archetype</a></li>
+        <li class="toc-sub"><a href="#personality">4.3 Personality</a></li>
+        <li class="toc-sub"><a href="#tone-of-voice">4.4 Tone of Voice</a></li>
+        <li><a href="#key-messaging">5. Key Messaging</a></li>
+        <li><a href="#target-audience">6. Target Audience</a></li>
+        <li><a href="#engagement">7. Engagement</a></li>
+        <li><a href="#resources">8. Resources</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ── CONTENT ── -->
+  <main class="content">
+
+    <!-- ── 1. COMPANY OVERVIEW ── -->
+    <section class="section" id="company-overview">
+      <p class="section-number">Section 01</p>
+      <h2>Company Overview</h2>
+
+      <div class="subsection" id="company-description">
+        <h3>1.1 Company Description</h3>
+        <div class="highlight">
+          <p>Liberate is the AI workforce specifically built for the insurance industry.</p>
+        </div>
+        <p>We help carriers, agencies, and their partners grow revenue by more than 10% and cut operating costs by 25% to 50% with AI agents that handle real work across sales, service, and claims. Unlike generic AI or basic voice bots, Liberate actually gets the job done, with safety and audit controls built in.</p>
+        <div class="stats">
+          <div class="stat"><div class="stat-value">60+</div><div class="stat-label">Carriers &amp; Agencies</div></div>
+          <div class="stat"><div class="stat-value">$72M</div><div class="stat-label">Raised to Date</div></div>
+          <div class="stat"><div class="stat-value">$300M</div><div class="stat-label">Series B Valuation</div></div>
+          <div class="stat"><div class="stat-value">$100B+</div><div class="stat-label">Premium on Network</div></div>
+        </div>
+      </div>
+
+      <div class="subsection" id="origin-story">
+        <h3>1.2 Origin Story &amp; Founding Context</h3>
+        <p>Liberate was founded in 2022 in San Francisco by Amrish Singh (CEO), Ryan Eldridge (CTO), and Jason St. Pierre (CPO). Singh and Eldridge had worked together at Metromile, the Lemonade-owned car insurer, where they saw how legacy systems and broken workflows kept insurers from growing.</p>
+        <p>St. Pierre brought product experience from Twitter, Google, and Verily. They started Liberate to build AI agents purpose-built for property and casualty insurance, automating sales, service, and claims through a voice assistant named Nicole and reasoning agents wired into carriers' core systems.</p>
+        <p>The company raised a <strong style="color:var(--white)">$50M Series B in October 2025</strong>, led by Battery Ventures at a $300M valuation.</p>
+      </div>
+    </section>
+
+    <!-- ── 2. PROJECT OVERVIEW ── -->
+    <section class="section" id="project-overview">
+      <p class="section-number">Section 02</p>
+      <h2>Project Overview</h2>
+
+      <div class="subsection" id="objectives">
+        <h3>2.1 Primary &amp; Secondary Objectives</h3>
+        <p class="subsection" style="font-size:13px; font-weight:700; color:var(--blue-accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">Primary</p>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Executive voice authority</div>
+          <p>Establish executive voices as go-to sources on AI in insurance claims.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Break out of trade media</div>
+          <p>Break through into business and tech press beyond the insurance trade bubble.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Compounding presence</div>
+          <p>Build a consistent, authoritative presence that compounds over 12 months.</p>
+        </div>
+        <p class="subsection" style="font-size:13px; font-weight:700; color:var(--blue-accent); text-transform:uppercase; letter-spacing:0.08em; margin:20px 0 10px;">Secondary</p>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Shorten sales cycles</div>
+          <p>Make the brand recognizable to carrier C-suites, shortening enterprise sales cycles.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Regulatory &amp; market windows</div>
+          <p>Position ahead of moments that create earned media windows.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Durable content assets</div>
+          <p>Create POV pieces and bylines that outlast the news cycle.</p>
+        </div>
+      </div>
+
+      <div class="subsection" id="agency-fit">
+        <h3>2.2 What We're Looking For in an Agency</h3>
+        <div class="two-col">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title"><span class="dot"></span>Traditional PR Depth</div>
+            <p>Direct relationships with reporters at Bloomberg, WSJ, and The Information covering AI in financial services. Genuine fluency with the five insurance trade outlets that matter to carrier executives: Insurance Journal, Carrier Management, PropertyCasualty360, Digital Insurance, Tech Press.</p>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title"><span class="dot"></span>Agile Newsjacking</div>
+            <p>Proven ability to monitor daily news cycles and manufacture reactive narratives within hours. See a CAT event, a competitor AI fumble, or a regulatory action — draft a CEO LinkedIn post by noon, pitch a counter-narrative to a reporter by EOD. Small, senior team. No approval layers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. BUSINESS CONTEXT ── -->
+    <section class="section" id="business-context">
+      <p class="section-number">Section 03</p>
+      <h2>Business Context</h2>
+
+      <div class="subsection">
+        <h3>3.0 The Problem</h3>
+        <p>Insurance still runs on people. Despite billions spent on tech, most carriers rely on huge teams to answer calls, re-type data between old systems, and process claims by hand. That caps how profitable and how fast they can grow.</p>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Why it's stuck</div>
+          <p>Replacing old core systems takes years and is risky. When disasters hit or calls come in after hours, there aren't enough people. Customers hang up. Revenue walks. Generic AI tools don't plug into insurance systems or know the work well enough to finish a task.</p>
+        </div>
+        <div class="highlight">
+          <p>For every $1 a customer pays for insurance, the insurer keeps just <strong>2.5 cents in profit</strong>. Even tiny cost cuts move the needle significantly.</p>
+        </div>
+      </div>
+
+      <div class="subsection" id="products">
+        <h3>3.1 Products &amp; Services</h3>
+        <p>Liberate is an always-on AI workforce that doesn't just chat — it does the work. It answers calls, reads emails, replies to texts, and processes web forms across every channel, updating core systems in real time so staff don't have to bridge the gaps.</p>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>After-hours quote</div>
+          <p>A prospect calls late at night. Nicole answers instantly, captures the details, and books the appointment or warm-transfers to a rep.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Accident report</div>
+          <p>A customer calls to report a crash. Nicole texts them a secure link, they upload photos, and it all auto-attaches to the claim file while they're still on the line.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>2 AM web claim</div>
+          <p>A claim comes in via web form overnight. Liberate processes it immediately, files it in Guidewire, and emails back the claim number — no waiting.</p>
+        </div>
+      </div>
+
+      <div class="subsection" id="differentiators">
+        <h3>3.2 Key Differentiators</h3>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>It does the work</div>
+          <p>Nicole completes real tasks inside insurer systems: claims, quotes, payments, certificates. Plugs into Guidewire, Duck Creek, and Applied Epic. Cuts up to 80% of sales, service, and claims costs.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Safe and audit-ready</div>
+          <p>A Supervisor layer keeps the AI in check, hands off to humans with full context, and logs every interaction. HIPAA, SOC 2, PCI, and GDPR certified.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Handles long, complex calls</div>
+          <p>Runs 20+ minute calls like full claim intakes or quotes. Works across voice, text, email, and web. Already live at leading insurers. No one else can say that.</p>
+        </div>
+      </div>
+
+      <div class="subsection" id="spokespeople">
+        <h3>3.3 Spokespeople</h3>
+        <div class="person-card">
+          <div class="person-name">Amrish Singh</div>
+          <div class="person-title">Founder &amp; CEO</div>
+          <p class="person-bio">Co-founded Liberate in 2022. Previously at Metromile, where he identified the need to fix legacy systems and broken workflows in the insurance industry. Currently leads the sales organization on an interim basis and holds final approval authority for brand identity.</p>
+        </div>
+        <div class="person-card">
+          <div class="person-name">Jason St. Pierre</div>
+          <div class="person-title">Co-Founder &amp; Chief Product Officer</div>
+          <p class="person-bio">Co-founded Liberate in 2022. Brings deep product experience from Twitter, Google, and Verily.</p>
+        </div>
+        <div class="person-card">
+          <div class="person-name">Tom Freeland</div>
+          <div class="person-title">Insurance Industry Veteran</div>
+          <p class="person-bio">20-year insurance veteran who scaled Infinity Insurance from $90M to $1.4B in revenue as VP of Marketing, then built and led multiple insurance startups and agency ventures including GuideWell, StormPeace, and AssuranceAmerica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. BRAND POSITIONING ── -->
+    <section class="section" id="brand-positioning">
+      <p class="section-number">Section 04</p>
+      <h2>Brand Positioning &amp; Personality</h2>
+
+      <div class="subsection">
+        <h3>4.1 The Core Tension</h3>
+        <p>The brand carries a productive split personality: <strong style="color:var(--white)">challenger energy paired with institutional trust.</strong> Sexy and sober. Fresh and proven. Magnetic enough to pull all the oxygen out of the AI insurtech category. Credible enough to run on a regulated, Fortune 500 carrier's claims workflow.</p>
+      </div>
+
+      <div class="subsection" id="archetype">
+        <h3>4.2 Brand Archetype — The Trusted Challenger</h3>
+        <div class="highlight">
+          <p>A deliberate blend of <strong>The Sage</strong> (trusted advisor, truth-teller) with <strong>The Outlaw</strong> (challenger, willing to call out what's broken). The Sage holds the steering wheel. The Challenger provides the edge.</p>
+        </div>
+        <p>Liberate is the most knowledgeable voice in the room and the most willing to say what the room won't. Trust comes first. The edge comes from refusing to waste the customer's time with the things that don't work.</p>
+      </div>
+
+      <div class="subsection" id="personality">
+        <h3>4.3 Brand Personality Traits</h3>
+        <div class="trait">
+          <div class="trait-name">Sharp</div>
+          <p>No apology. No hedge. No qualifier. Speaks with the clarity of a company that knows the work and has the receipts. Owns the room without raising our voice.</p>
+        </div>
+        <div class="trait">
+          <div class="trait-name">Candid</div>
+          <p>Tells the truth because the customer deserves it. The hard answer is delivered because it saves time, builds trust, and respects the person asking.</p>
+        </div>
+        <div class="trait">
+          <div class="trait-name">Precise</div>
+          <p>Every element feels engineered, not styled. There is a reason for every choice and a number behind every claim. Specificity is the proof.</p>
+        </div>
+        <div class="trait">
+          <div class="trait-name">Knowing</div>
+          <p>Understands what insurance customers actually feel when they pick up the phone after an accident. Not cold infrastructure. Not a robot. Not a chatbot.</p>
+        </div>
+      </div>
+
+      <div class="subsection" id="tone-of-voice">
+        <h3>4.4 Tone of Voice</h3>
+        <div class="highlight">
+          <p>Sound like the smartest person in the room who has nothing to prove. Authority without arrogance. Edge without theatrics.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <span class="pillar-num">01</span>
+            <span class="pillar-name">Sharp — How we sound</span>
+          </div>
+          <p class="pillar-desc">Direct sentences. Active verbs. No softeners. Cut hedging language: "perhaps," "might," "could potentially." Lead with the point. Explain after.</p>
+          <div class="before-after">
+            <div class="ba-block"><div class="ba-label before">Before</div><p class="ba-text">"We think our platform might help reduce some of the friction in your claims process."</p></div>
+            <div class="ba-block"><div class="ba-label after">After</div><p class="ba-text">"Our platform cuts claims handle time. Here's how."</p></div>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <span class="pillar-num">02</span>
+            <span class="pillar-name">Candid — What we say</span>
+          </div>
+          <p class="pillar-desc">Name the problem. Then solve it. Acknowledge industry truths competitors won't. Avoid corporate diplomacy. Avoid cruelty. The goal is respect, not provocation.</p>
+          <div class="before-after">
+            <div class="ba-block"><div class="ba-label before">Before</div><p class="ba-text">"Traditional approaches face certain limitations in modern environments."</p></div>
+            <div class="ba-block"><div class="ba-label after">After</div><p class="ba-text">"Generic AI fails in insurance because it doesn't know insurance."</p></div>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <span class="pillar-num">03</span>
+            <span class="pillar-name">Precise — How we prove it</span>
+          </div>
+          <p class="pillar-desc">Numbers over adjectives. Specifics over superlatives. Every claim earns its place with evidence: a metric, a timeframe, a named outcome. Replace "fast" with "12 seconds."</p>
+          <div class="before-after">
+            <div class="ba-block"><div class="ba-label before">Before</div><p class="ba-text">"Significantly faster claims processing."</p></div>
+            <div class="ba-block"><div class="ba-label after">After</div><p class="ba-text">"Claims triaged in under 30 seconds. 94% accuracy."</p></div>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <span class="pillar-num">04</span>
+            <span class="pillar-name">Knowing — Where we come from</span>
+          </div>
+          <p class="pillar-desc">Speak to the human moment, not the workflow. Use insurance language correctly without explaining it to people who already know. Show empathy through accuracy.</p>
+          <div class="before-after">
+            <div class="ba-block"><div class="ba-label before">Before</div><p class="ba-text">"Our solution improves customer touchpoints during the claims journey."</p></div>
+            <div class="ba-block"><div class="ba-label after">After</div><p class="ba-text">"When someone calls after a crash, they don't want a chatbot. They want an answer."</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. KEY MESSAGING ── -->
+    <section class="section" id="key-messaging">
+      <p class="section-number">Section 05</p>
+      <h2>Key Messaging</h2>
+
+      <div class="subsection">
+        <h3>5.1 Primary Message</h3>
+        <div class="highlight">
+          <p>Liberate is the AI workforce that does the real work of insurance.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>5.2 Supporting Messages</h3>
+        <div class="card">
+          <p>End-to-end task completion across sales, service, and claims — not chat, not deflection, not a copilot.</p>
+        </div>
+        <div class="card">
+          <p>Purpose-built for regulated, long-form conversations with carrier-grade auditability built in.</p>
+        </div>
+        <div class="card">
+          <p>Live in weeks, not years — through pre-built orchestrations into every major insurance core system.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>5.3 Message Hierarchy</h3>
+        <div class="glossary-item">
+          <span class="glossary-term">What Liberate is</span>
+          <span class="glossary-def">The AI workforce for insurance.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Unique capability</span>
+          <span class="glossary-def">Completes regulated insurance work end-to-end, autonomously, inside core systems.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Credibility proof</span>
+          <span class="glossary-def">Live in carrier production today. Over $100B in premium volume serviced. 100% logo retention. SOC 2, HIPAA, PCI, and GDPR certified.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Why now</span>
+          <span class="glossary-def">The labor-based insurance model is economically broken. Expense ratios are squeezed. Staffing has hit a wall. The agentic era is here.</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>5.5 What the Brand Is NOT Saying</h3>
+        <ul class="not-list">
+          <li>Not "Voice AI." Voice is one channel. The product is the operating system, not the microphone.</li>
+          <li>Not "copilot," "assistant," or "augmentation." Liberate replaces the labor, not assists it.</li>
+          <li>Not a chatbot in any form.</li>
+          <li>Not anti-insurance or anti-human. Liberate is the industry's most powerful ally.</li>
+          <li>Not generic "AI for everything." Insurance native. P&amp;C specific.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 6. TARGET AUDIENCE ── -->
+    <section class="section" id="target-audience">
+      <p class="section-number">Section 06</p>
+      <h2>Target Audience</h2>
+
+      <div class="subsection">
+        <h3>6.1 Primary Audience</h3>
+        <div class="person-card">
+          <div class="person-name">Property &amp; Casualty Insurance Carriers</div>
+          <div class="person-title">Primary</div>
+          <p class="person-bio">Big national and regional insurance companies under huge pressure to cut operating costs without ripping out legacy IT systems. For a $20B insurer, shaving just 1% off costs is worth $200M a year. Top uses: taking new claims, routine billing and document requests, handling call surges after disasters.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>6.2 Secondary Audiences</h3>
+        <div class="two-col">
+          <div class="person-card" style="margin-bottom:0;">
+            <div class="person-name">Agencies &amp; Brokers</div>
+            <div class="person-title">Secondary</div>
+            <p class="person-bio">Large independent agencies doing $20M+ in revenue. Lose money on missed after-hours calls. Buy Liberate to catch every call and close more deals. Top uses: inbound sales calls, policy renewals, cross-sell, proof-of-insurance requests.</p>
+          </div>
+          <div class="person-card" style="margin-bottom:0;">
+            <div class="person-name">The Insurance Ecosystem</div>
+            <div class="person-title">Secondary</div>
+            <p class="person-bio">Back-office partners handling claims and service, plus repair and restoration networks. Run on thin margins and high volume. Top uses: taking new claims, routing tasks, dispatching repair vendors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. ENGAGEMENT ── -->
+    <section class="section" id="engagement">
+      <p class="section-number">Section 07</p>
+      <h2>Engagement Parameters</h2>
+
+      <div class="subsection">
+        <h3>7.1 Scope</h3>
+        <div class="scope-box">
+          <div class="scope-label">Monthly Retainer Range</div>
+          <div class="scope-value">$10,000 – $20,000 / month</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>7.2 RFP Response Process</h3>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Step 1 — Introductory Call</div>
+          <p>Set up an introductory call with <strong style="color:var(--white)">Amil Husain</strong> at <a href="mailto:amil.husain@liberateinc.com" style="color:var(--blue-accent);">amil.husain@liberateinc.com</a></p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Step 2 — Client Presentation</div>
+          <p>Agency presents their approach and case studies.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Step 3 — Decision</div>
+          <p>Selection and contract execution.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 8. RESOURCES ── -->
+    <section class="section" id="resources">
+      <p class="section-number">Section 08</p>
+      <h2>Resources</h2>
+
+      <div class="subsection">
+        <h3>8.1 Brand Guidelines</h3>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Brand Guidelines</div>
+          <p>Full brand identity system available upon request from Amil Husain.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>8.2 Competitors</h3>
+        <div class="competitor-grid">
+          <div class="competitor-item">Genesys</div>
+          <div class="competitor-item">Five9</div>
+          <div class="competitor-item">Kore.ai</div>
+          <div class="competitor-item">Sierra</div>
+          <div class="competitor-item">Decagon</div>
+          <div class="competitor-item">Guidewire</div>
+          <div class="competitor-item">Duck Creek</div>
+          <div class="competitor-item">Furtherai.com</div>
+          <div class="competitor-item">Floatbot</div>
+          <div class="competitor-item">NICE</div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>8.3 Glossary</h3>
+        <div class="glossary-item">
+          <span class="glossary-term">P&amp;C</span>
+          <span class="glossary-def">Property and Casualty insurance — covers auto, home, commercial property, and similar lines. The segment Liberate operates in.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Carrier</span>
+          <span class="glossary-def">An insurance company that underwrites and holds risk on policies.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Agency / Broker</span>
+          <span class="glossary-def">Distribution entities that sell insurance policies on behalf of carriers.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">TPA</span>
+          <span class="glossary-def">Third Party Administrator — processes claims on behalf of carriers.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">MGA</span>
+          <span class="glossary-def">Managing General Agent — holds underwriting authority delegated from a carrier.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">FNOL</span>
+          <span class="glossary-def">First Notice of Loss — the initial claim report from a policyholder after an insured event.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">CARR</span>
+          <span class="glossary-def">Contracted Annual Recurring Revenue — total value of signed annual contracts.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">NDR</span>
+          <span class="glossary-def">Net Dollar Retention — measures revenue growth from existing customers through expansion minus churn.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Core system</span>
+          <span class="glossary-def">The system of record for a carrier (e.g., Guidewire, Duck Creek) or agency (e.g., Applied Epic, Vertafore, HawkSoft).</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Nicole</span>
+          <span class="glossary-def">Liberate's named voice AI agent — the front-end of the platform that customers and policyholders interact with directly.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">Agentic</span>
+          <span class="glossary-def">AI systems that operate autonomously to complete multi-step tasks — as opposed to AI that responds to queries or assists a human who does the task.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-left">Liberate PR Brief · Draft 1.0 · Confidential</div>
+  <div class="footer-right"><a href="https://www.liberateinc.com" target="_blank" class="footer-link">liberateinc.com</a></div>
+</footer>
+
+</body>
+</html>
